@@ -1,60 +1,120 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOPIK1 + N4 速記</title>
-<style>body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#f6f7fb;color:#222;padding:14px}h1{font-size:24px}h2{font-size:20px;background:#fff;padding:12px;border-radius:12px}h3{color:#2563eb}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}.formula{font-size:20px;font-weight:800;color:#d6336c}.ex{background:#fff7ed;padding:10px;border-radius:10px}.tip{color:#0b7a43}.tabs{display:flex;gap:8px;position:sticky;top:0;background:#f6f7fb;padding:8px 0}.tabs button{flex:1;padding:12px;border:0;border-radius:999px;font-size:17px;font-weight:800;background:#ddd}.tabs button.on{background:#2563eb;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.word{background:#eef2ff;padding:10px;border-radius:10px}table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}td,th{border:1px solid #ddd;padding:8px;text-align:center}.wrap{overflow-x:auto}</style></head>
-<body>
-<h1>📚 TOPIK 1 + 日文 N4 手機速記</h1>
-<div class="tabs"><button id="bK" class="on" onclick="show('k')">韓語 TOPIK 1</button><button id="bJ" onclick="show('j')">日文 N4</button></div>
+<title>日文 N4 × 韓語 TOPIK 1 合併速記 - 完整版</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#FFF9F0;color:#2b2b2b;font-family:"PingFang HK","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:16px 12px 40px}h1{font-size:29px;text-align:center;margin:6px 0 4px;color:#7a3b00}.sub{text-align:center;color:#8a6a4a;margin-bottom:14px}
+.nav{position:sticky;top:0;background:#FFF9F0;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:5}.nav a{text-decoration:none;background:#fff;border:2px solid #FFD9A8;color:#7a3b00;padding:8px 12px;border-radius:20px;font-weight:700;font-size:15px}
+.card{background:#fff;border:2px solid #FFE0B8;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 4px 14px rgba(200,120,0,.08)}h2{font-size:23px;margin:0 0 10px;color:#b45309}h3{font-size:19px;color:#9a3412;margin:16px 0 6px}
+.kou{font-size:18px;background:#FFF3D6;border-left:6px solid #F59E0B;padding:12px 14px;border-radius:10px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th{background:#FF8A3D;color:#fff;padding:10px 8px;text-align:left}td{padding:9px 8px;border-bottom:1px solid #FFE6C2;vertical-align:top}tbody tr:nth-child(odd){background:#FFF8EC}.jp{font-size:17px;font-weight:700;color:#9a3412}.kr{font-size:17px;font-weight:700;color:#1d4ed8}ul{padding-left:20px}li{margin:6px 0}.tip{background:#EFFAF0;border:1px solid #BFE8C5;border-radius:12px;padding:12px 14px}.ex{color:#666;font-size:14px}.tag{display:inline-block;background:#FFE4C7;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
+@media(max-width:600px){h1{font-size:24px}h2{font-size:21px}.card{padding:14px}table{font-size:14px}th,td{padding:8px 6px}}
+@media print{body{background:#fff}.card{box-shadow:none;break-inside:avoid}.nav{display:none}}</style></head><body><div class="wrap">
+<h1>🇯🇵🇰🇷 日文 N4 × 韓語 TOPIK 1 合併速記</h1><div class="sub">完整版 · 一頁睇晒 · 淺色大字 · 手機 / 列印都得</div>
+<div class="nav"><a href="#n4-new">🆕 N4 新速記</a><a href="#n4-verb">🇯🇵 N4 動詞變化</a><a href="#n4-grammar">🇯🇵 N4 文法</a><a href="#topik-grammar">🇰🇷 TOPIK 1 文法</a><a href="#topik-vocab">🇰🇷 TOPIK 1 單字</a></div>
 
-<div id="k">
-<h2>🇰🇷 韓語 TOPIK 1 文法</h2>
-<div class="card"><div class="formula">-아요 / -어요 / -해요</div><p>現在式：做緊 / 習慣做</p><div class="ex">가다 → 가요 去 / 먹다 → 먹어요 食</div><p class="tip">口訣：ㅏㅗ就아요，其他어요，하다變해요</p></div>
-<div class="card"><div class="formula">-았 / -었 / -했어요</div><p>過去式</p><div class="ex">갔어요 去咗 / 먹었어요 食咗</div></div>
-<div class="card"><div class="formula">-(으)ㄹ 거예요</div><p>將來 / 打算</p><div class="ex">내일 갈 거예요 聽日去</div></div>
-<div class="card"><div class="formula">-고 있어요</div><p>正在做</p><div class="ex">지금 공부하고 있어요 而家溫緊書</div></div>
-<div class="card"><div class="formula">이다 / 아니다</div><p>是 / 不是</p><div class="ex">학생이에요 係學生 / 아니에요 唔係</div></div>
-<div class="card"><div class="formula">있다 / 없다</div><p>有 / 冇</p><div class="ex">시간이 있어요 有時間</div></div>
-<div class="card"><div class="formula">-고 / -지만 / -서</div><p>而且 / 但係 / 因為</p><div class="ex">싸고 맛있어요 平又好食 / 비싸지만 맛있어요 貴但好食 / 배고파서 먹어요 肚餓所以食</div></div>
-<div class="card"><div class="formula">-면 / -(으)면</div><p>如果</p><div class="ex">시간이 있으면 가요 有時間就去</div></div>
-<div class="card"><div class="formula">-(으)ㄹ 수 있다 / 없다</div><p>可以 / 唔可以</p><div class="ex">한국어를 할 수 있어요 識講韓文</div></div>
-<div class="card"><div class="formula">-고 싶다</div><p>想要</p><div class="ex">먹고 싶어요 想食</div></div>
-<div class="card"><div class="formula">-아/어야 하다</div><p>必須</p><div class="ex">공부해야 해요 要溫書</div></div>
-<div class="card"><div class="formula">-보다 더 / 제일</div><p>比較 / 最</p><div class="ex">서울이 부산보다 더 커요 首爾大過釜山 / 제일 좋아요 最鍾意</div></div>
-<div class="card"><div class="formula">-때문에 / -(으)러</div><p>因為 / 為咗去做</p><div class="ex">아파서 못 가요 病咗去唔到 / 밥 먹으러 가요 去食飯</div></div>
-
-<h2>🇰🇷 TOPIK 1 單字速記 60</h2>
-<h3>數字 / 時間</h3><div class="grid"><div class="word">하나 一 hana</div><div class="word">둘 二 dul</div><div class="word">오늘 今日 oneul</div><div class="word">내일 聽日 naeil</div><div class="word">어제 琴日 eojet</div><div class="word">지금 而家 jigeum</div><div class="word">아침 朝早 achim</div><div class="word">저녁 夜晚 jeonyeok</div><div class="word">시간 時間 sigan</div><div class="word">날짜 日期 naljja</div></div>
-<h3>家人 / 人</h3><div class="grid"><div class="word">가족 家人 gajok</div><div class="word">엄마 媽媽 eomma</div><div class="word">아빠 爸爸 appa</div><div class="word">친구 朋友 chingu</div><div class="word">선생님 老師 seonsaengnim</div><div class="word">학생 學生 haksaeng</div><div class="word">사람 人 saram</div><div class="word">남자 男人 namja</div><div class="word">여자 女人 yeoja</div><div class="word">아이 小朋友 ai</div></div>
-<h3>食物</h3><div class="grid"><div class="word">밥 飯 bap</div><div class="word">물 水 mul</div><div class="word">커피 咖啡 keopi</div><div class="word">빵 麵包 ppang</div><div class="word">고기 肉 gogi</div><div class="word">과일 生果 gwail</div><div class="word">우유 牛奶 uyu</div><div class="word">김치 泡菜 gimchi</div><div class="word">라면 拉麵 ramyeon</div><div class="word">맛있다 好食 masitda</div></div>
-<h3>學校 / 工作</h3><div class="grid"><div class="word">학교 學校 hakgyo</div><div class="word">회사 公司 hoesa</div><div class="word">책 書 chaek</div><div class="word">시험 考試 siheom</div><div class="word">공부 溫書 gongbu</div><div class="word">일 工作 il</div><div class="word">돈 錢 don</div><div class="word">가게 舖頭 gage</div><div class="word">시장 街市 sijang</div><div class="word">병원 醫院 byeongwon</div></div>
-<h3>身體 / 感覺</h3><div class="grid"><div class="word">머리 頭 meori</div><div class="word">눈 眼 nun</div><div class="word">손 手 son</div><div class="word">발 腳 bal</div><div class="word">아프다 痛 apeuda</div><div class="word">피곤하다 攰 pigonhada</div><div class="word">좋다 好 jota</div><div class="word">나쁘다 差 nappeuda</div><div class="word">크다 大 keuda</div><div class="word">작다 細 jakda</div></div>
-<h3>動作</h3><div class="grid"><div class="word">가다 去 gada</div><div class="word">오다 嚟 oda</div><div class="word">먹다 食 meokda</div><div class="word">마시다 飲 masida</div><div class="word">자다 瞓 jada</div><div class="word">보다 睇 boda</div><div class="word">듣다 聽 deutda</div><div class="word">말하다 講 malhada</div><div class="word">사다 買 sada</div><div class="word">만나다 見 mannada</div></div>
+<!-- NEW N4 -->
+<div class="card" id="n4-new"><h2>🆕 1. N4 新速記表 <span class="tag">今次新增</span></h2>
+<h3>1.1 敬語速記表</h3><div class="kou">抬高對方用「尊敬語」；放低自己用「謙讓語」。</div>
+<table><tr><th>原形</th><th>尊敬語（對方）</th><th>謙讓語（自己）</th></tr>
+<tr><td><span class="jp">行く / 来る</span></td><td>いらっしゃる / おいでになる</td><td>参る / 伺う</td></tr>
+<tr><td><span class="jp">いる</span></td><td>いらっしゃる / おいでになる</td><td>おる</td></tr>
+<tr><td><span class="jp">する</span></td><td>なさる</td><td>いたす</td></tr>
+<tr><td><span class="jp">食べる / 飲む</span></td><td>召し上がる</td><td>いただく</td></tr>
+<tr><td><span class="jp">言う</span></td><td>おっしゃる</td><td>申す / 申し上げる</td></tr>
+<tr><td><span class="jp">見る</span></td><td>ご覧になる</td><td>拝見する</td></tr>
+<tr><td><span class="jp">聞く / 訪ねる</span></td><td>—</td><td>伺う</td></tr>
+<tr><td><span class="jp">知る</span></td><td>ご存じだ</td><td>存じる / 存じ上げる</td></tr></table>
+<div class="tip">萬用：尊敬 = お + ます形 + になる（お読みになる）｜謙讓 = お + ます形 + する / いたす（ご案内します）</div>
+<h3>1.2 授受動詞</h3>
+<table><tr><th>動詞</th><th>方向</th><th>重點 / 例句</th></tr>
+<tr><td><span class="jp">あげる</span></td><td>我 ➔ 別人</td><td>給平輩 / 晚輩，長輩用 差し上げる。私は友達に本をあげました。</td></tr>
+<tr><td><span class="jp">くれる</span></td><td>別人 ➔ 我</td><td>別人給我 / 我家人。友達は私に本をくれました。</td></tr>
+<tr><td><span class="jp">もらう</span></td><td>我 ⬅ 別人</td><td>來源用 に / から。私は友達に本をもらいました。</td></tr></table>
+<div class="tip">〜てあげる = 我幫別人｜〜てくれる = 別人幫我（聽力最愛考，聽到 てくれた = 接受好意）｜〜てもらう = 我請別人幫我</div>
+<h3>1.3 條件形 〜ば / 〜たら / 〜なら / 〜と</h3>
+<table><tr><th>句型</th><th>用法</th><th>限制</th></tr>
+<tr><td><span class="jp">〜と</span></td><td>自然現象、機械操作、習慣</td><td>後面絕對不能接意志 / 命令 / 請求</td></tr>
+<tr><td><span class="jp">〜ば</span></td><td>一般假定「如果…」</td><td>前面狀態動詞 / 形容詞可接意志；動作動詞不可接意志</td></tr>
+<tr><td><span class="jp">〜たら</span></td><td>最萬用</td><td>後面咩都接得，不確定優先選它</td></tr>
+<tr><td><span class="jp">〜なら</span></td><td>承接對方話題給建議</td><td>「既然… / 如果你要…」日本へ行くなら、京都がいいですよ。</td></tr></table>
+<h3>1.4 口語縮約形（聽力必備）</h3><ul>
+<li><b>〜ちゃう / 〜じゃう</b> = 〜てしまう / 〜でしまう — 忘れちゃった = 忘れてしまった</li>
+<li><b>〜とく / 〜どく</b> = 〜ておく / 〜でおく — 買っとく = 買っておく（先買好）</li>
+<li><b>〜てる / 〜でる</b> = 〜ている / 〜でいる — 食べてる = 食べている</li>
+<li><b>〜なきゃ / 〜なくちゃ</b> = 〜なければ / 〜なくては — 行かなきゃ = 行かなければ</li></ul>
 </div>
 
-<div id="j" style="display:none">
-<h2>🇯🇵 日文 N4 文法</h2>
-<div class="card"><div class="formula">可能形</div><p>能夠做</p><div class="ex">話せる 講到 / 食べられる 食到</div><p class="tip">口訣：一類變え段，二類加られる</p></div>
-<div class="card"><div class="formula">〜つもり / 〜ようと思う</div><p>打算</p><div class="ex">明日行くつもり 聽日打算去</div></div>
-<div class="card"><div class="formula">〜てみる</div><p>試下做</p><div class="ex">食べてみる 試下食</div></div>
-<div class="card"><div class="formula">てあげる / てもらう / てくれる</div><p>幫人 / 叫人幫 / 人幫我</p><div class="ex">教えてあげる 教你 / 教えてもらう 叫人教我 / 教えてくれる 佢教我</div></div>
-<div class="card"><div class="formula">〜てほしい</div><p>想要對方做</p><div class="ex">来てほしい 想你嚟</div></div>
-<div class="card"><div class="formula">たら / ば / と / なら</div><p>如果 / 一...就</p><div class="ex">雨が降ったら、行かない 落雨就唔去 / 春になれば 變春天就</div></div>
-<div class="card"><div class="formula">ので / のに</div><p>因為 / 雖然</p><div class="ex">病気なので、休みます 病咗所以休息 / 勉強したのに、落ちた 溫咗但肥佬</div></div>
-<div class="card"><div class="formula">〜すぎる</div><p>太... / 做過頭</p><div class="ex">食べすぎた 食太多</div></div>
-<div class="card"><div class="formula">そうだ / らしい / みたい</div><p>聽講 / 好似</p><div class="ex">雨が降るそうだ 聽講會落雨 / 子供みたい 好似細路</div></div>
-<div class="card"><div class="formula">はず / かもしれない / なければならない</div><p>應該 / 可能 / 必須</p><div class="ex">来るはず 應該會嚟 / 雨かもしれない 可能落雨 / 行かなければならない 必須去</div></div>
-<div class="card"><div class="formula">ようになる / ことになる</div><p>變得能夠 / 決定咗要</p><div class="ex">話せるようになった 變到識講 / 転勤することになった 決定咗要調職</div></div>
-<div class="card"><div class="formula">より / 方が〜 / 〜ておく / 〜てしまう</div><p>比較 / 預先做 / 唔小心做咗</p><div class="ex">日本より韓国が好き 韓國好過日本 / 買っておく 買定先 / 忘れてしまった 唔小心唔記得咗</div></div>
-
-<h2>🇯🇵 N4 動詞變化表</h2>
-<div class="wrap"><table><tr><th>辭書形</th><th>ます形</th><th>て形</th><th>た形</th><th>ない形</th><th>可能形</th><th>意向形</th></tr>
-<tr><td>行く</td><td>行きます</td><td>行って</td><td>行った</td><td>行かない</td><td>行ける</td><td>行こう</td></tr>
-<tr><td>食べる</td><td>食べます</td><td>食べて</td><td>食べた</td><td>食べない</td><td>食べられる</td><td>食べよう</td></tr>
-<tr><td>する</td><td>します</td><td>して</td><td>した</td><td>しない</td><td>できる</td><td>しよう</td></tr>
-<tr><td>来る</td><td>来ます</td><td>来て</td><td>来た</td><td>来ない</td><td>来られる</td><td>来よう</td></tr>
-<tr><td>話す</td><td>話します</td><td>話して</td><td>話した</td><td>話さない</td><td>話せる</td><td>話そう</td></tr>
-<tr><td>読む</td><td>読みます</td><td>読んで</td><td>読んだ</td><td>読まない</td><td>読める</td><td>読もう</td></tr></table></div>
-<p>💡 一類て形：く→いて、ぐ→いで、す→して、むぶぬ→んで、うつる→って<br>💡 二類：去る + て<br>💡 する→して、来る→来て 要死記</p>
+<!-- N4 VERB -->
+<div class="card" id="n4-verb"><h2>🇯🇵 2. N4 動詞變化表</h2>
+<div class="kou">記住：ます形去ます + たい = 想做｜て形 + いる = 正在｜ない形 + なければ = 必須</div>
+<table><tr><th>動詞</th><th>ます形</th><th>て形</th><th>ない形</th><th>た形</th><th>可能形</th></tr>
+<tr><td><span class="jp">行く</span> 去</td><td>行きます</td><td>行って</td><td>行かない</td><td>行った</td><td>行ける</td></tr>
+<tr><td><span class="jp">食べる</span> 吃</td><td>食べます</td><td>食べて</td><td>食べない</td><td>食べた</td><td>食べられる</td></tr>
+<tr><td><span class="jp">する</span> 做</td><td>します</td><td>して</td><td>しない</td><td>した</td><td>できる</td></tr>
+<tr><td><span class="jp">来る</span> 來</td><td>来ます</td><td>来て</td><td>来ない</td><td>来た</td><td>来られる</td></tr>
+<tr><td><span class="jp">話す</span> 講</td><td>話します</td><td>話して</td><td>話さない</td><td>話した</td><td>話せる</td></tr>
+<tr><td><span class="jp">読む</span> 讀</td><td>読みます</td><td>読んで</td><td>読まない</td><td>読んだ</td><td>読める</td></tr>
+<tr><td><span class="jp">書く</span> 寫</td><td>書きます</td><td>書いて</td><td>書かない</td><td>書いた</td><td>書ける</td></tr>
+<tr><td><span class="jp">買う</span> 買</td><td>買います</td><td>買って</td><td>買わない</td><td>買った</td><td>買える</td></tr></table>
+<div class="tip">⚠️ 行く 嘅 て形 / た形係特殊：行って / 行った，唔係 行いて。｜受身：〜られる / 〜れる（食べられる = 被吃 / 能吃，睇上下文）｜使役：〜させる（先生は学生に本を読ませた）</div>
 </div>
-<script>function show(x){document.getElementById('k').style.display=x=='k'?'block':'none';document.getElementById('j').style.display=x=='j'?'block':'none';document.getElementById('bK').className=x=='k'?'on':'';document.getElementById('bJ').className=x=='j'?'on':'';window.scrollTo(0,0)}</script>
-</body></html>
+
+<!-- N4 GRAMMAR -->
+<div class="card" id="n4-grammar"><h2>🇯🇵 3. N4 文法速記</h2>
+<table><tr><th>文法</th><th>意思 / 用法</th><th>例句</th></tr>
+<tr><td><span class="jp">〜なければならない</span></td><td>必須…</td><td>明日までに宿題を出さなければなりません。</td></tr>
+<tr><td><span class="jp">〜なくてもいい</span></td><td>唔使…都得</td><td>明日来なくてもいいです。</td></tr>
+<tr><td><span class="jp">〜たほうがいい</span></td><td>最好…</td><td>薬を飲んだほうがいいです。</td></tr>
+<tr><td><span class="jp">〜ても / 〜でも</span></td><td>即使…都</td><td>雨が降っても、行きます。</td></tr>
+<tr><td><span class="jp">〜ようになる</span></td><td>變得能夠…</td><td>日本語が話せるようになりました。</td></tr>
+<tr><td><span class="jp">〜つもりだ</span></td><td>打算…</td><td>来年、日本へ行くつもりです。</td></tr>
+<tr><td><span class="jp">〜はずだ</span></td><td>應該… / 預計</td><td>彼はもう着いたはずです。</td></tr>
+<tr><td><span class="jp">〜みたいだ</span></td><td>好似…</td><td>雨が降るみたいです。</td></tr>
+<tr><td><span class="jp">〜そうだ</span></td><td>聽講… / 睇落…</td><td>天気予報によると、明日は晴れるそうです。</td></tr>
+<tr><td><span class="jp">〜すぎる</span></td><td>太…</td><td>食べすぎました。</td></tr>
+<tr><td><span class="jp">〜てある / 〜ている</span></td><td>狀態結果 / 正在</td><td>窓が開けてある。 / 本を読んでいる。</td></tr>
+<tr><td><span class="jp">〜ておく</span></td><td>事先做好</td><td>旅行の前に、切符を買っておきます。</td></tr></table>
+<h3>助詞易錯</h3><ul><li><b>に vs で：</b>に = 存在 / 時間點 / 目的地（学校にいる / 3時に会う）；で = 場所做動作 / 手段（学校で勉強する / バスで行く）</li><li><b>は vs が：</b>は = 話題；が = 新資訊 / 強調主語 / 好き・上手・できる前面用 が</li><li><b>を vs が：</b>わかる / できる / 好き 前面用 が，唔係 を</li></ul>
+</div>
+
+<!-- TOPIK GRAMMAR -->
+<div class="card" id="topik-grammar"><h2>🇰🇷 4. TOPIK 1 文法速記</h2>
+<div class="kou">韓文口訣：動詞去 다 + 어요 / 아요 = 現在｜았어요 / 었어요 = 過去｜(으)ㄹ 거예요 = 未來</div>
+<h3>同一個動詞 가다（去）對照</h3>
+<table><tr><th>時態</th><th>形式</th><th>例句</th></tr>
+<tr><td>現在</td><td><span class="kr">가요</span></td><td>학교에 가요。去學校。</td></tr>
+<tr><td>過去</td><td><span class="kr">갔어요</span></td><td>어제 학교에 갔어요。昨日去咗學校。</td></tr>
+<tr><td>未來</td><td><span class="kr">갈 거예요</span></td><td>내일 학교에 갈 거예요。聽日會去學校。</td></tr>
+<tr><td>進行</td><td><span class="kr">가고 있어요</span></td><td>지금 학교에 가고 있어요。依家去緊學校。</td></tr></table>
+<table><tr><th>文法</th><th>意思</th><th>例句</th></tr>
+<tr><td><span class="kr">-아요 / -어요</span></td><td>現在 / 禮貌</td><td>밥을 먹어요。食飯。</td></tr>
+<tr><td><span class="kr">-았어요 / -었어요</span></td><td>過去</td><td>영화를 봤어요。睇咗戲。</td></tr>
+<tr><td><span class="kr">-(으)ㄹ 거예요</span></td><td>將來</td><td>내일 만날 거예요。聽日會見。</td></tr>
+<tr><td><span class="kr">-고 있어요</span></td><td>正在</td><td>공부하고 있어요。溫緊書。</td></tr>
+<tr><td><span class="kr">-고 싶어요</span></td><td>想…</td><td>한국에 가고 싶어요。想去韓國。</td></tr>
+<tr><td><span class="kr">-(으)면</span></td><td>如果…</td><td>시간이 있으면, 전화해 주세요。</td></tr>
+<tr><td><span class="kr">-기 때문에</span></td><td>因為…</td><td>아파서 학교에 안 갔어요。</td></tr>
+<tr><td><span class="kr">-을 수 있어요</span></td><td>能夠…</td><td>한국어를 할 수 있어요。</td></tr>
+<tr><td><span class="kr">-아야 해요 / -어야 해요</span></td><td>必須…</td><td>일찍 자야 해요。早啲瞓。</td></tr>
+<tr><td><span class="kr">-지 마세요</span></td><td>唔好…</td><td>늦지 마세요。唔好遲到。</td></tr>
+<tr><td><span class="kr">-고 / -지만</span></td><td>而且 / 但係</td><td>싸고 맛있어요。 / 비싸지만 맛있어요。</td></tr>
+<tr><td><span class="kr">-에서 / -에</span></td><td>喺…做嘢 / 喺…</td><td>도서관에서 공부해요。 / 집에 있어요。</td></tr></table>
+<div class="tip">易錯：韓文形容詞都當動詞咁變：좋다 → 좋아요 / 좋았어요 / 좋을 거예요。否定：안 + 動詞 / 動詞 + -지 않다（안 가요 = 가지 않아요）</div>
+</div>
+
+<!-- TOPIK VOCAB -->
+<div class="card" id="topik-vocab"><h2>🇰🇷 5. TOPIK 1 單字速記 60+</h2>
+<table><tr><th>類別</th><th>韓文 - 中文</th></tr>
+<tr><td>家人</td><td>가족 家人 / 아버지 爸爸 / 어머니 媽媽 / 형 哥哥（男叫男）/ 오빠 哥哥（女叫男）/ 언니 姐姐（女叫女）/ 누나 姐姐（男叫女）/ 동생 細佬妹</td></tr>
+<tr><td>時間</td><td>오늘 今日 / 어제 昨日 / 내일 聽日 / 아침 朝早 / 점심 午餐 / 저녁 晚餐 / 지금 依家 / 나중에 之後</td></tr>
+<tr><td>地方</td><td>학교 學校 / 집 屋企 / 회사 公司 / 병원 醫院 / 시장 市場 / 도서관 圖書館 / 공원 公園 / 식당 餐廳</td></tr>
+<tr><td>動作</td><td>가다 去 / 오다 嚟 / 먹다 食 / 마시다 飲 / 자다 瞓 / 일어나다 起身 / 공부하다 溫書 / 일하다 返工 / 만나다 見面 / 사다 買 / 팔다 賣</td></tr>
+<tr><td>形容</td><td>크다 大 / 작다 細 / 많다 多 / 적다 少 / 좋다 好 / 나쁘다 差 / 비싸다 貴 / 싸다 平 / 덥다 熱 / 춥다 凍 / 맛있다 好食 / 재미있다 好玩</td></tr>
+<tr><td>日常物</td><td>밥 飯 / 물 水 / 커피 咖啡 / 책 書 / 가방 袋 / 옷衫 / 전화 電話 / 컴퓨터 電腦 / 돈 錢</td></tr>
+<tr><td>數字</td><td>하나 1 / 둘 2 / 셋 3 / 넷 4 / 다섯 5 / 여섯 6 / 일곱 7 / 여덟 8 / 아홉 9 / 열 10</td></tr>
+<tr><td>其他</td><td>그리고 而且 / 하지만 但係 / 그래서 所以 / 아주 好 / 너무 太 / 같이 一齊 / 혼자 一個人</td></tr></table>
+<div class="tip">💡 速記法：將單字放入一句句子記，例如：오늘 아침에 집에서 밥을 먹었어요。（今日朝早喺屋企食咗飯。）一次記晒時間 + 地方 + 動作。</div>
+</div>
+
+<p style="text-align:center;color:#aaa;font-size:13px">日文 N4 × 韓語 TOPIK 1 合併完整版 · 淺色大字 · 可列印</p>
+</div></body></html>
