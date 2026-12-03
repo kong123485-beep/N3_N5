@@ -31,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .card p{font-size:13px;color:var(--muted);margin:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--soft)}
-.tag.n3{background:#eef2ff;color:#3730a3}.tag.n4{background:#fff7ed;color:#9a3412}.tag.n5{background:#f0fdf4;color:#166534}.tag.cheat{background:#fdf0f4;color:#9d174d}.tag.vocab{background:#e5f7fa;color:#087a90}.tag.quiz{background:#fef9c3;color:#854d0e}.tag.grammar{background:#eef2ff;color:#1d4ed8}.tag.new{background:#dcfce7;color:#166534}.tag.topik{background:#fef3c7;color:#92400e}
+.tag.n3{background:#eef2ff;color:#3730a3}.tag.n4{background:#fff7ed;color:#9a3412}.tag.n5{background:#f0fdf4;color:#166534}.tag.cheat{background:#fdf0f4;color:#9d174d}.tag.vocab{background:#e5f7fa;color:#087a90}.tag.quiz{background:#fef9c3;color:#854d0e}.tag.grammar{background:#eef2ff;color:#1d4ed8}.tag.new{background:#dcfce7;color:#166534}.tag.topik{background:#fef3c7;color:#92400e}.tag.listen{background:#e0f2fe;color:#075985}
 .file{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);word-break:break-all}
 .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--accent)}
 .go i{font-style:normal;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
@@ -47,7 +47,7 @@ a{color:inherit;text-decoration:none}
     <div style="font-size:36px">📚</div>
     <h1>N3_N5</h1>
     <p>一個主目錄，入晒所有 JLPT 筆記、速查表、單字庫同測驗。<br>揀下面任何一張卡就直接開嚟睇。</p>
-    <div class="search"><span>🔍</span><input id="q" type="search" placeholder="搜尋：例如 N4、速查表、單字、測驗、大家的日本語、TOPIK…"></div>
+    <div class="search"><span>🔍</span><input id="q" type="search" placeholder="搜尋：例如 N4、速查表、單字、測驗、大家的日本語、TOPIK、聽力、蛋糕…"></div>
     <div class="filters" id="filters">
       <button data-f="all" class="active">全部</button>
       <button data-f="N3">N3</button>
@@ -59,10 +59,13 @@ a{color:inherit;text-decoration:none}
       <button data-f="速查表">速查表</button>
       <button data-f="單字">單字</button>
       <button data-f="測驗">測驗</button>
+      <button data-f="聽力">聽力</button>
     </div>
   </section>
   <p class="count" id="count"></p>
   <main class="grid" id="grid">
+    <a class="card" data-k="N4 聽力 Listening 蛋糕 ケーキ 四角形 丸い 聽力練習" href="https://kong123485-beep.github.io/N3_N5/JLPT_N4_cake_shikakukei.html"><div class="row"><h2>🎧 N4 聽力 · 蛋糕 - 四角形</h2><span class="tag new">NEW</span></div><p>阿媽叫一郎攞蛋糕畀客人：唔係圓形，係細嘅四角形。逐句解釋 + 形狀單字。</p><div class="tags"><span class="tag n4">N4</span><span class="tag listen">聽力</span><span class="tag vocab">單字</span></div><span class="file">JLPT_N4_cake_shikakukei.html</span><span class="go">開啟 <i>↗</i></span></a>
+    <a class="card" data-k="N4 聽力 Listening 2 聽力練習" href="https://kong123485-beep.github.io/N3_N5/N4-Listening-2.html"><div class="row"><h2>🎧 N4 聽力 · Listening 2</h2><span class="tag new">NEW</span></div><p>N4 聽力練習第 2 題。</p><div class="tags"><span class="tag n4">N4</span><span class="tag listen">聽力</span></div><span class="file">N4-Listening-2.html</span><span class="go">開啟 <i>↗</i></span></a>
     <a class="card" data-k="TOPIK 韓語 韓文 Topik 1 文法 單字 N4 日文 動詞變化表 Topik-N4-Notes" href="https://kong123485-beep.github.io/N3_N5/Topik-N4-Notes.html"><div class="row"><h2>🇰🇷🇯🇵 TOPIK 1 + 日文 N4 · 手機速記</h2><span class="tag new">NEW</span></div><p>TOPIK 1 文法 + 60個單字速記，N4 文法 + 動詞變化表。一頁切換韓 / 日，手機睇最方便。</p><div class="tags"><span class="tag topik">TOPIK</span><span class="tag">韓語</span><span class="tag n4">N4</span><span class="tag grammar">文法</span><span class="tag vocab">單字</span></div><span class="file">Topik-N4-Notes.html</span><span class="go">開啟 <i>↗</i></span></a>
     <a class="card" data-k="大家的日本語 Minna 文法 Grammar V8 Sound 聲音 N5 N4 N3 N2 N1 初級 中級 上級" href="https://kong123485-beep.github.io/N3_N5/Minna-No-Nihongo-Grammar-V8-Sound.html"><div class="row"><h2>《大家的日本語》文法總表 · V8 聲音版</h2><span class="tag new">NEW</span></div><p>初級 50課 + 中級 + 上級 I・II，一課一行，點課有例句卡片 + 日文朗讀，速度可調。</p><div class="tags"><span class="tag grammar">文法</span><span class="tag n5">N5</span><span class="tag n4">N4</span><span class="tag n3">N3</span></div><span class="file">Minna-No-Nihongo-Grammar-V8-Sound.html</span><span class="go">開啟 <i>↗</i></span></a>
     <a class="card" data-k="N3 A4 整理" href="https://kong123485-beep.github.io/N3_N5/Jlpt-N3-A4.html"><div class="row"><h2>JLPT N3 · A4 整理</h2><span class="tag n3">N3</span></div><p>N3 重點文法・句型・單字整理，適合考前快速重溫。</p><span class="file">Jlpt-N3-A4.html</span><span class="go">開啟 <i>↗</i></span></a>
