@@ -1,58 +1,41 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>パブロンゴールドA · 說明書全文 + N3/N4</title>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パブロンゴールドA · 說明書全文 + N3/N4 + 振假名</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FFF8F0;color:#222;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.7;padding:14px}
 h1{font-size:28px;line-height:1.3}h2{font-size:23px;background:#FFE9C9;padding:10px 12px;border-radius:12px;margin-top:34px}h3{font-size:20px;color:#B45309}
 .card{background:#fff;border:2px solid #FFD9A0;border-radius:16px;padding:16px;margin:14px 0;font-size:18px}
-.jp{font-size:20px;font-weight:700}.zh{color:#555}.tag{display:inline-block;background:#FF6B35;color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;margin-right:6px}
+.jp{font-size:20px;font-weight:700;line-height:2.1}.zh{color:#555}.tag{display:inline-block;background:#FF6B35;color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;margin-right:6px}
 .tag.n3{background:#7C3AED}.tag.new{background:#DC2626}
 table{width:100%;border-collapse:collapse;font-size:17px}th,td{border:1px solid #E5C79A;padding:8px;text-align:left}th{background:#FFF0D6}
 .tip{background:#FFF3CD;border-left:6px solid #F59E0B;padding:12px;border-radius:8px;margin:12px 0;font-size:18px}
 .ex{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px;margin:10px 0}
 .bad{background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:12px;margin:10px 0}
 .small{font-size:15px;color:#666}
+ruby{ruby-align:center} rt{font-size:11px;color:#B45309;font-weight:400;letter-spacing:.02em}
+.toggle{position:sticky;top:8px;z-index:10;background:#fff;border:2px solid #FFD9A0;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer}
+body.hide-rt rt{display:none}
 </style></head><body>
-<h1>💊 パブロンゴールドA 微粒<br><span style="font-size:18px">大正製薬 · 感冒藥說明書 · 全文提取 + N3/N4</span></h1>
-<p class="small">⚠️ 只係日文學習提取，唔係服藥指示。食藥要跟醫生 / 藥劑師指示。</p>
+<button class="toggle" onclick="document.body.classList.toggle('hide-rt');this.textContent=document.body.classList.contains('hide-rt')?'👁 顯示振假名':'🙈 隱藏振假名'">🙈 隱藏振假名</button>
+<h1>💊 パブロンゴールドA 微粒<br><span style="font-size:18px">大正製薬 · 感冒藥說明書 · 全文提取 + N3/N4 + 振假名</span></h1>
+<p class="small">⚠ 只係日文學習提取，唔係服藥指示。食藥要跟醫生 / 藥劑師指示。｜振假名可一鍵隱藏，用嚟自測讀音。</p>
 
 <h2>📖 說明書逐句 · 中日對照（節錄重點）</h2>
-<div class="card"><span class="tag">N4</span><p class="jp">服用前に、よく読んでください。</p><p class="zh">服用之前，請仔細閱讀。</p><p class="small">〜前に + 〜てください</p></div>
-<div class="card"><span class="tag">N4</span><p class="jp">服用している間は、運転をしないでください。</p><p class="zh">服用期間，請不要駕駛。</p><p class="small">〜ている間は + 〜ないでください</p></div>
-<div class="card"><span class="tag n3">N3</span><p class="jp">症状があらわれた場合は、直ちに服用を中止してください。</p><p class="zh">如果出現症狀，請立即停止服用。</p><p class="small">〜場合は = 正式版「如果」 · 直ちに = 立即</p></div>
-<div class="card"><span class="tag n3">N3</span><p class="jp">服用してもよくならない場合は、医師に相談してください。</p><p class="zh">即使服用了也沒有好轉的情況下，請諮詢醫生。</p><p class="small">〜ても + 〜場合は，一句入面兩個 N3 重點</p></div>
-<div class="card"><span class="tag n3">N3</span><p class="jp">小児に服用させる場合は、保護者の指導監督のもとに服用させてください。</p><p class="zh">給兒童服用時，請在監護人指導監督下服用。</p><p class="small">使役させる + 〜もとに = 在…之下</p></div>
-<div class="card"><span class="tag">N4</span><p class="jp">次の症状があらわれることがあります。</p><p class="zh">有可能會出現以下症狀。</p><p class="small">〜ことがある = 有可能</p></div>
+<div class="card"><span class="tag">N4</span><p class="jp"><ruby>服用<rt>ふくよう</rt></ruby><ruby>前<rt>まえ</rt></ruby>に、よく<ruby>読<rt>よ</rt></ruby>んでください。</p><p class="zh">服用之前，請仔細閱讀。</p><p class="small">〜前に + 〜てください</p></div>
+<div class="card"><span class="tag">N4</span><p class="jp"><ruby>服用<rt>ふくよう</rt></ruby>している<ruby>間<rt>あいだ</rt></ruby>は、<ruby>運転<rt>うんてん</rt></ruby>をしないでください。</p><p class="zh">服用期間，請不要駕駛。</p><p class="small">〜ている間は + 〜ないでください</p></div>
+<div class="card"><span class="tag n3">N3</span><p class="jp"><ruby>症状<rt>しょうじょう</rt></ruby>があらわれた<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>直<rt>ただ</rt></ruby>ちに<ruby>服用<rt>ふくよう</rt></ruby>を<ruby>中止<rt>ちゅうし</rt></ruby>してください。</p><p class="zh">如果出現症狀，請立即停止服用。</p><p class="small">〜場合は = 正式版「如果」 · 直ちに = 立即</p></div>
+<div class="card"><span class="tag n3">N3</span><p class="jp"><ruby>服用<rt>ふくよう</rt></ruby>してもよくならない<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>医師<rt>いし</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>してください。</p><p class="zh">即使服用了也沒有好轉的情況下，請諮詢醫生。</p><p class="small">〜ても + 〜場合は，一句入面兩個 N3 重點</p></div>
+<div class="card"><span class="tag n3">N3</span><p class="jp"><ruby>小児<rt>しょうに</rt></ruby>に<ruby>服用<rt>ふくよう</rt></ruby>させる<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>保護者<rt>ほごしゃ</rt></ruby>の<ruby>指導監督<rt>しどう・かんとく</rt></ruby>のもとに<ruby>服用<rt>ふくよう</rt></ruby>させてください。</p><p class="zh">給兒童服用時，請在監護人指導監督下服用。</p><p class="small">使役させる + 〜もとに = 在…之下</p></div>
+<div class="card"><span class="tag">N4</span><p class="jp"><ruby>次<rt>つぎ</rt></ruby>の<ruby>症状<rt>しょうじょう</rt></ruby>があらわれることがあります。</p><p class="zh">有可能會出現以下症狀。</p><p class="small">〜ことがある = 有可能</p></div>
 
-<h2>🧪 成分表</h2>
-<div class="card"><table><tr><th>成分</th><th>作用（學習用簡化）</th></tr>
-<tr><td>ジヒドロコデインリン酸塩</td><td>止咳</td></tr>
-<tr><td>dl-メチルエフェドリン塩酸塩</td><td>止咳、去痰</td></tr>
-<tr><td>グアイフェネシン</td><td>去痰</td></tr>
-<tr><td>アセトアミノフェン</td><td>退燒、止痛</td></tr>
-<tr><td>クロルフェニラミンマレイン酸塩</td><td>抗過敏、收鼻水</td></tr>
-<tr><td>無水カフェイン</td><td>提神、加強止痛</td></tr></table></div>
+<h2>🧪 成分表 · 振假名</h2>
+<div class="card"><table><tr><th>成分</th><th>讀音</th><th>作用（學習用簡化）</th></tr>
+<tr><td>ジヒドロコデインリン酸塩</td><td>ジヒドロコデインリンさんえん</td><td>止咳</td></tr>
+<tr><td>dl-メチルエフェドリン塩酸塩</td><td>メチルエフェドリンえんさんえん</td><td>止咳、去痰</td></tr>
+<tr><td>グアイフェネシン</td><td>グアイフェネシン</td><td>去痰</td></tr>
+<tr><td>アセトアミノフェン</td><td>アセトアミノフェン</td><td>退燒、止痛</td></tr>
+<tr><td>クロルフェニラミンマレイン酸塩</td><td>クロルフェニラミンマレインさんえん</td><td>抗過敏、收鼻水</td></tr>
+<tr><td>無水カフェイン</td><td><ruby>無水<rt>むすい</rt></ruby>カフェイン</td><td>提神、加強止痛</td></tr></table></div>
 
 <h2>📚 N4 / N3 文法總表</h2>
 <div class="card"><table><tr><th>文法</th><th>級別</th><th>意思</th></tr>
@@ -68,39 +51,37 @@ table{width:100%;border-collapse:collapse;font-size:17px}th,td{border:1px solid 
 <tr><td>起こりやすくなる / 直ちに / 厳守</td><td>N3</td><td>容易變得… / 立即 / 嚴格遵守</td></tr>
 </table></div>
 
-<h2>✏️ 模擬 N3 閱讀題（4題）</h2>
-<div class="card"><p><b>Q1.</b> 「服用してもよくならない場合は」即係咩？</p><p>A. 食咗就一定好返 B. 食咗都冇好轉嘅情況下 C. 唔好食藥<br><b>答案：B</b></p></div>
-<div class="card"><p><b>Q2.</b> 將「雨が降ったら、中止します」轉做正式寫法？</p><p><b>答案：雨が降る場合は、中止します。</b></p></div>
-<div class="card"><p><b>Q3.</b> 將「子供でも分かる」轉做正式寫法？</p><p><b>答案：子どもであっても理解できます。</b></p></div>
-<div class="card"><p><b>Q4.</b> 「保護者の指導監督のもとに」入面「もとに」係咩意思？</p><p>A. 下面 B. 在…指導監督之下 C. 原本<br><b>答案：B</b></p></div>
-<p class="small">溫法：先背熟 N4 嗰堆 〜てください / ことがある，之後將 たら 換成 〜場合は，でも 換成 〜ても，即刻就係 N3 正式寫法。<br>👇 下面附錄，就係由呢句溫法抽出嚟、逐點展開嘅詳細解釋。<br><a href="#appendix">↓ 睇附錄詳細解釋</a></p>
+<h2>✏ 模擬 N3 閱讀題（4題）</h2>
+<div class="card"><p><b>Q1.</b> 「<ruby>服用<rt>ふくよう</rt></ruby>してもよくならない<ruby>場合<rt>ばあい</rt></ruby>は」即係咩？</p><p>A. 食咗就一定好返 B. 食咗都冇好轉嘅情況下 C. 唔好食藥<br><b>答案：B</b></p></div>
+<div class="card"><p><b>Q2.</b> 將「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったら、<ruby>中止<rt>ちゅうし</rt></ruby>します」轉做正式寫法？</p><p><b>答案：雨が降る場合は、中止します。</b></p></div>
+<div class="card"><p><b>Q3.</b> 將「<ruby>子供<rt>こども</rt></ruby>でも<ruby>分<rt>わ</rt></ruby>かる」轉做正式寫法？</p><p><b>答案：子どもであっても理解できます。</b></p></div>
+<div class="card"><p><b>Q4.</b> 「<ruby>保護者<rt>ほごしゃ</rt></ruby>の<ruby>指導監督<rt>しどう・かんとく</rt></ruby>のもとに」入面「もとに」係咩意思？</p><p>A. 下面 B. 在…指導監督之下 C. 原本<br><b>答案：B</b></p></div>
+
 <h2 id="appendix">📌 附錄 · 點解換咗就正式晒？<br>〜たら → 〜場合は / 〜でも → 〜ても 詳細解釋</h2>
 <div class="card">
-<p class="small">由上面最底嗰句溫法抽出嚟：將 たら 換成 〜場合は，將 でも 換成 〜ても，即刻正式晒 → 以下逐點解釋點解。</p><p><b>核心概念：意思一樣，語感唔一樣。</b><br>たら / でも = 口語、日常傾偈。場合は / ても = 書面、正式文件、考試。</p>
+<p><b>核心概念：意思一樣，語感唔一樣。</b><br>たら / でも = 口語、日常傾偈。場合は / ても = 書面、正式文件、考試。</p>
 <h3>1. 〜たら → 〜場合は</h3>
-<p><span class="tag n3">N3</span> <span class="jp">〜場合は = in the case of / if</span><br><span class="jp">〜たら = when / if（口語萬能）</span></p>
+<p><span class="tag n3">N3</span> <span class="jp"><ruby>場合<rt>ばあい</rt></ruby> = in the case of / if</span><br><span class="jp">たら = when / if（口語萬能）</span></p>
 <table><tr><th></th><th>〜たら</th><th>〜場合は</th></tr>
 <tr><td><b>感覺</b></td><td>輕鬆、日常對話</td><td>正式、文件、說明書、考試</td></tr>
-<tr><td><b>主語</b></td><td>我、你、佢都得</td><td>多數講一般情況 / 規則</td></tr>
-<tr><td><b>例子</b></td><td>雨が降ったら、行かない</td><td>雨が降る場合は、中止します</td></tr></table>
+<tr><td><b>例子</b></td><td><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったら、<ruby>行<rt>い</rt></ruby>かない</td><td><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>中止<rt>ちゅうし</rt></ruby>します</td></tr></table>
 <div class="tip"><b>點解正式晒？</b><br>1.「場合」本身就係書面詞，日常傾偈好少講。<br>2. 〜場合は後面多數跟規則 / 指示：〜してください / 〜となります / 〜が必要です，成句就好似通告咁。</div>
 <p><b>轉換方法：唔係直接刪「たら」，要變返辭書形 / ない形</b></p>
-<div class="ex">行ったら → <b>行く場合</b><br>行かなかったら → <b>行かない場合</b><br>雨が降ったら → <b>雨が降る場合</b><br>忘れたら → <b>忘れた場合 / 忘れる場合</b><br><span class="small">忘れた場合 = 已經忘咗之後；忘れる場合 = 一般嚟講如果忘咗</span></div>
-<div class="bad"><b>⚠️ N3 陷阱：〜場合は後面唔可以用自己嘅諗法 / 口語承諾</b><br>❌ 困った場合は、教えてあげる<br>⭕ 困った場合は、係までご連絡ください</div>
+<div class="ex"><ruby>行<rt>い</rt></ruby>ったら → <b><ruby>行<rt>い</rt></ruby>く<ruby>場合<rt>ばあい</rt></ruby></b><br><ruby>行<rt>い</rt></ruby>かなかったら → <b><ruby>行<rt>い</rt></ruby>かない<ruby>場合<rt>ばあい</rt></ruby></b><br><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったら → <b><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る<ruby>場合<rt>ばあい</rt></ruby></b><br><ruby>忘<rt>わす</rt></ruby>れたら → <b><ruby>忘<rt>わす</rt></ruby>れた<ruby>場合<rt>ばあい</rt></ruby> / <ruby>忘<rt>わす</rt></ruby>れる<ruby>場合<rt>ばあい</rt></ruby></b><br><span class="small">忘れた場合 = 已經忘咗之後；忘れる場合 = 一般嚟講如果忘咗</span></div>
+<div class="bad"><b>⚠ N3 陷阱：〜場合は後面唔可以用自己嘅諗法 / 口語承諾</b><br>❌ <ruby>困<rt>こま</rt></ruby>った<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>教<rt>おし</rt></ruby>えてあげる<br>⭕ <ruby>困<rt>こま</rt></ruby>った<ruby>場合<rt>ばあい</rt></ruby>は、係までご<ruby>連絡<rt>れんらく</rt></ruby>ください</div>
 
 <h3>2. 〜でも → 〜ても</h3>
 <p><span class="tag n3">N3</span> <span class="jp">〜ても = even if（正式、中性）</span><br><span class="jp">〜でも = even if（口語、帶情緒）</span></p>
 <table><tr><th></th><th>〜でも</th><th>〜ても</th></tr>
 <tr><td><b>感覺</b></td><td>隨便、抱怨、強調「就算係咁都…」</td><td>客觀、陳述條件</td></tr>
-<tr><td><b>例子</b></td><td>雨でも行くよ！</td><td>雨が降っても、実施します</td></tr></table>
+<tr><td><b>例子</b></td><td><ruby>雨<rt>あめ</rt></ruby>でも<ruby>行<rt>い</rt></ruby>くよ！</td><td><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っても、<ruby>実施<rt>じっし</rt></ruby>します</td></tr></table>
 <div class="tip"><b>點解正式晒？</b><br>「でも」仲有第二個身份：舉例（コーヒーでも飲む？）。一聽到「でも」，日本人就諗起傾偈，所以正式文件一定用返標準嘅「〜ても」。</div>
 <p><b>轉換方法：</b></p>
-<div class="ex">雨でも → <b>雨が降っても</b><br>子供でも分かる → <b>子どもであっても理解できます</b><br><span class="small">「であっても」=「でも」嘅超正式版，N3/N2 作文好常用</span></div>
+<div class="ex"><ruby>雨<rt>あめ</rt></ruby>でも → <b><ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っても</b><br><ruby>子供<rt>こども</rt></ruby>でも<ruby>分<rt>わ</rt></ruby>かる → <b><ruby>子<rt>こ</rt></ruby>どもであっても<ruby>理解<rt>りかい</rt></ruby>できます</b><br><span class="small">「であっても」=「でも」嘅超正式版，N3/N2 作文好常用</span></div>
 
 <h3>3. 一齊睇，效果最明顯</h3>
-<div class="bad"><b>口語版：</b><br>忘れ物があったら、電話でもしてください。</div>
-<div class="ex"><b>正式版：</b><br>忘れ物があった場合は、お電話にてご連絡ください。<br><span class="small">意思 100% 一樣，但第二句即刻覺得係酒店 / 公司通告。</span></div>
+<div class="bad"><b>口語版：</b><br><ruby>忘<rt>わす</rt></ruby>れ<ruby>物<rt>もの</rt></ruby>があったら、<ruby>電話<rt>でんわ</rt></ruby>でもしてください。</div>
+<div class="ex"><b>正式版：</b><br><ruby>忘<rt>わす</rt></ruby>れ<ruby>物<rt>もの</rt></ruby>があった<ruby>場合<rt>ばあい</rt></ruby>は、お<ruby>電話<rt>でんわ</rt></ruby>にてご<ruby>連絡<rt>れんらく</rt></ruby>ください。<br><span class="small">意思 100% 一樣，但第二句即刻覺得係酒店 / 公司通告。</span></div>
 <div class="tip"><b>記法：</b><br>たら = when，隨口講<br>場合は = in the case of，寫文件<br>でも = 就算…都，帶口氣<br>ても = even if，純講條件</div>
 </div>
-
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+</body></html>
