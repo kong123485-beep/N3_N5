@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日文文法分類筆記</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#fff8ec;color:#4a3f35;line-height:1.6}
+header{position:sticky;top:0;background:#fff3d6;padding:14px;z-index:9;border-bottom:2px solid #f2d492}
+h1{margin:0;font-size:24px}input{width:100%;padding:12px;border:2px solid #f2d492;border-radius:12px;font-size:17px;margin-top:10px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}nav a{background:#fff;padding:6px 10px;border-radius:99px;color:#7a5a00;text-decoration:none;font-size:14px;border:1px solid #f2d492}
+main{padding:14px;max-width:900px;margin:auto}h2{background:#ffe3a3;padding:10px 14px;border-radius:14px;font-size:21px}
+.card{background:#fff;border:1px solid #f0dfb8;border-radius:16px;padding:14px;margin:12px 0;word-break:break-word}
+.pat{font-size:20px;font-weight:700;color:#8a5a00}.mean{color:#666}
+.ex{background:#fffaf0;border-left:5px solid #f2c14e;padding:10px;border-radius:10px;margin-top:8px}
+.jp{font-size:19px}.zh{color:#555}button{float:right;border:0;background:#ffe3a3;border-radius:99px;padding:6px 12px;font-size:16px}
+small{background:#eef7ff;padding:2px 7px;border-radius:99px}
+</style></head><body>
+<header><h1>🇯🇵 日文文法分類筆記</h1><input id="q" placeholder="搜尋：から / 原因 / 比較...">
+<nav><a href="#reason">原因・理由</a><a href="#exp">経験</a><a href="#gyaku">逆接</a><a href="#rei">挙例</a><a href="#hikaku">比較・対比</a><a href="#time">時間</a><a href="#hope">希望</a><a href="#kanou">可能・難易</a><a href="#irai">依頼・命令</a></nav></header>
+<main id="main"></main>
+<script>
+const D=[
+["reason","原因・理由",[
+["〜から","因為…（主觀理由）","雨が降っているから、家にいます。","因為落雨，所以喺屋企。"],
+["〜ので","因為…（客觀、禮貌）","電車が遅れたので、遅刻しました。","因為電車遲咗，所以遲到。"],
+["〜て","因為…而…（感情/結果）","ニュースを聞いて、びっくりしました。","聽到新聞，嚇咗一跳。"],
+["〜ために","因為…（正式原因）／為了…","病気のために、学校を休みました。","因為病，所以冇返學。"],
+["〜も〜し、〜も〜","又…又…（列舉理由）","この店は安いし、おいしいし、よく行きます。","呢間店又平又好食，所以成日去。"]]],
+["exp","経験",[
+["動詞・た形＋ことがあります","曾經做過…","日本へ行ったことがあります。","我去過日本。"],
+["辞書形／ない形＋ことがあります","有時會…","朝ご飯を食べないことがあります。","有時唔食早餐。"]]],
+["gyaku","逆接",[
+["〜が","但是…","日本語は難しいですが、楽しいです。","日文難，但係好玩。"],
+["〜のに","明明…卻…（不滿/意外）","勉強したのに、試験に落ちました。","明明溫咗書，卻唔合格。"]]],
+["rei","挙例",[
+["〜たり、〜たりします","做吓…做吓…（舉例）","休みの日は、本を読んだり、映画を見たりします。","放假會睇吓書、睇吓戲。"]]],
+["hikaku","比較・対比",[
+["Aは〜が、Bは〜","A…，B就…（對比）","兄は背が高いが、弟は低いです。","哥哥高，弟弟就矮。"],
+["AはBより〜","A比B更…","今日は昨日より暑いです。","今日比琴日熱。"],
+["AよりBのほうが〜","比起A，B更…","犬より猫のほうが好きです。","比起狗，鍾意貓多啲。"],
+["AとBとどちらが〜","A同B邊個更…？","コーヒーと紅茶とどちらが好きですか。","咖啡同紅茶鍾意邊樣？"],
+["AはBほど＋形容詞・否定","A冇B咁…","東京は大阪ほど暑くないです。","東京冇大阪咁熱。"],
+["〜の中で〜がいちばん〜","喺…之中，最…","果物の中で、りんごがいちばん好きです。","生果之中最鍾意蘋果。"],
+["〜すぎます","太過…","食べすぎました。","食得太多。"]]],
+["time","時間",[
+["普通体＋時（とき）","…嘅時候","日本へ行く時、パスポートが必要です。","去日本嘅時候要護照。"],
+["ます形＋ながら","一邊…一邊…","音楽を聞きながら、勉強します。","一邊聽音樂一邊溫書。"],
+["辞書形＋前に","喺…之前","寝る前に、歯を磨きます。","瞓覺前刷牙。"],
+["た形＋後で","喺…之後","ご飯を食べた後で、散歩します。","食完飯之後散步。"],
+["て形＋てから（1）","做完…之後先…","手を洗ってから、食べます。","洗完手先食。"],
+["て形＋てから（2）","自從…之後（經過時間）","日本へ来てから、一年になります。","嚟日本已經一年。"],
+["辞書形／ている／た形＋ところです","正要…／正在…／剛剛…","今、出かけるところです。／今、食べているところです。／今、帰ったところです。","正要出門／正在食／剛剛返到。"],
+["た形＋ばかりです","剛剛先…","今、起きたばかりです。","剛剛先起身。"],
+["ている＋間／間に","喺…期間／期間入面","寝ている間に、雨が降りました。","瞓覺期間落咗雨。"]]],
+["hope","希望",[
+["〜が欲しいです","想要…（物件）","新しいかばんが欲しいです。","想要新袋。"],
+["〜たいです","想做…（自己）","日本へ行きたいです。","想去日本。"],
+["〜たがります／〜たがっています","（第三者）想做…","弟はゲームをしたがっています。","弟弟想打機。"],
+["〜といいです／〜たらいいです／〜ばいいです","…就好啦（建議/願望）","早く治るといいですね。","希望你快啲好返。"]]],
+["kanou","可能・難易",[
+["〜ことができます","可以／能夠…","漢字を読むことができます。","識讀漢字。"],
+["可能形","可以…（動詞變化）","日本語が話せます。","識講日文。"],
+["〜やすいです／〜にくいです","容易…／難…","この本は読みやすいです。／この字は読みにくいです。","呢本書易讀／呢個字難讀。"]]],
+["irai","依頼・命令",[
+["〜てください／〜てくれませんか／〜てくださいませんか","請…／可唔可以…？","もう一度言ってください。","請再講一次。"],
+["〜てもらえませんか／〜ていただけませんか","可唔可以幫我…？（更禮貌）","写真を撮ってもらえませんか。","可唔可以幫我影相？"],
+["お〜ください","請…（尊敬語）","少々お待ちください。","請稍等。"],
+["〜させてください","請俾我做…","私に行かせてください。","請俾我去。"],
+["命令形・禁止形","做！／唔准做！","早く行け！／ここでタバコを吸うな！","快啲去！／唔准喺度食煙！"],
+["〜なさい","請做…（老師/父母對細路）","早く宿題をしなさい。","快啲做功課。"]]]
+];
+let h="";
+D.forEach(([id,t,items])=>{h+=`<h2 id="${id}">${t}</h2>`;items.forEach(([p,m,j,z])=>{
+h+=`<div class="card"><div class="pat">${p}</div><div class="mean">${m}</div><div class="ex"><button onclick="speak(this)">🔊</button><div class="jp">${j}</div><div class="zh">${z}</div></div></div>`})});
+main.innerHTML=h;
+function speak(b){let t=b.parentElement.querySelector('.jp').innerText;let u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';speechSynthesis.speak(u)}
+q.oninput=e=>{let v=e.target.value;document.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.includes(v)?'':'none')};
+</script></body></html>
