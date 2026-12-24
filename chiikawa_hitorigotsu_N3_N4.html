@@ -1,43 +1,62 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ちいかわ ひとりごつ 自言自語 - 歌詞 + N3 N4</title>
+<title>ちいかわ 歌詞 - ひとりごつ + パジャマパーティーズのうた</title>
 <style>
-*{box-sizing:border-box} body{margin:0;background:#fff8f0;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;color:#333;padding:16px}
-.wrap{max-width:760px;margin:0 auto}
-h1{font-size:26px;line-height:1.3;margin:8px 0 4px} .sub{color:#888;font-size:15px;margin-bottom:14px}
+*{box-sizing:border-box}body{margin:0;background:#fff8f0;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;color:#333;padding:16px;word-break:break-word}
+.wrap{max-width:760px;margin:0 auto}h1{font-size:26px;line-height:1.3;margin:8px 0 4px}.sub{color:#888;font-size:15px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{flex:1;min-width:150px;border:2px solid #ffe0b8;background:#fff;border-radius:999px;padding:12px 10px;font-size:17px;font-weight:800;cursor:pointer;color:#9a4a00}.tab.active{background:#ffe9c9;border-color:#ffb84d}
 .legend{background:#fff;border:2px solid #ffe0b8;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.7;margin-bottom:16px}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;margin:2px}
-.n5{background:#d9f2d9;color:#1a6b1a}.n4{background:#d6eaff;color:#1a4fa0}.n3{background:#ffe3c2;color:#9a4a00}.daily{background:#e9d9ff;color:#6a2fb5}
-.card{background:#fff;border:1px solid #f0dcc0;border-radius:18px;padding:16px;margin-bottom:12px;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.num{color:#c98a2e;font-weight:800;font-size:14px}
-.jp{font-size:26px;font-weight:800;line-height:1.4;margin:8px 0 4px}
-.roma{font-size:16px;color:#888;margin:2px 0}
-.zh{font-size:19px;line-height:1.5;margin:6px 0 10px}
-.note{background:#fff8e8;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.6;color:#6b4a1a}
-.note b{color:#9a4a00}
-.foot{text-align:center;color:#999;font-size:13px;margin:18px 0}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;margin:2px}.n5{background:#d9f2d9;color:#1a6b1a}.n4{background:#d6eaff;color:#1a4fa0}.n3{background:#ffe3c2;color:#9a4a00}.daily{background:#e9d9ff;color:#6a2fb5}.sound{background:#ffd9ec;color:#a0185a}
+.card{background:#fff;border:1px solid #f0dcc0;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.num{color:#c98a2e;font-weight:800;font-size:14px}
+.jp{font-size:26px;font-weight:800;line-height:1.4;margin:8px 0 4px}.roma{font-size:16px;color:#888;margin:2px 0}.zh{font-size:19px;line-height:1.5;margin:6px 0 10px}
+.note{background:#fff8e8;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.6;color:#6b4a1a}.note b{color:#9a4a00}
+.foot{text-align:center;color:#999;font-size:13px;margin:18px 0}.hidden{display:none}
+input{width:100%;padding:13px 14px;border:2px solid #ffe0b8;border-radius:999px;font-size:17px;margin-bottom:14px;background:#fff}
 </style></head><body><div class="wrap">
-<h1>ちいかわ 吉伊卡哇 動畫片尾曲<br>ひとりごつ 自言自語</h1>
-<div class="sub">中日、羅馬歌詞 + JLPT Level 標籤</div>
-<div class="legend"><b>圖例：</b> <span class="badge n5">N5</span> <span class="badge n4">N4</span> <span class="badge n3">N3</span> <span class="badge daily">日常語</span><br>整體：<b>N4 主力 + 少少 N3</b>，啱 N4 升 N3 練習。生乾き = 半乾未乾透</div>
+<h1>ちいかわ 吉伊卡哇 歌詞</h1>
+<div class="sub">ひとりごつ 自言自語 ＋ パジャマパーティーズのうた 睡衣派對之歌<br>中日、羅馬拼音 + JLPT Level 標籤</div>
+<div class="tabs">
+<button class="tab active" onclick="showSong('hitori',this)">🌅 ひとりごつ</button>
+<button class="tab" onclick="showSong('pajama',this)">🌙 睡衣派對</button>
+</div>
+<input id="q" placeholder="🔍 搜尋：生乾き / 魔法 / uwa / 冷たい" oninput="filterCards()">
+<div class="legend"><b>圖例：</b> <span class="badge n5">N5</span> <span class="badge n4">N4</span> <span class="badge n3">N3</span> <span class="badge daily">日常語</span> <span class="badge sound">擬聲</span><br>ひとりごつ：<b>N4 主力 + 少少 N3</b>｜睡衣派對：大部份係擬聲，真正文法得「〜みたいな」</div>
 
-<div class="card"><div class="top"><span class="num">01</span><span class="badge n5">N5</span></div><div class="jp">なんだもう朝かと</div><div class="roma">nanda mou asa kato</div><div class="zh">什麼啊～已經早上了</div><div class="note"><b>重點：</b>なんだ、もう、朝、〜かと</div></div>
+<section id="hitori">
+<h2>🌅 ひとりごつ 自言自語</h2>
+<div class="card"><div class="top"><span class="num">01</span><span class="badge n5">N5</span></div><div class="jp">なんだもう朝かと</div><div class="roma">nanda mou asa ka to</div><div class="zh">什麼啊～已經早上了</div><div class="note"><b>重點：</b>なんだ、もう、朝、〜かと</div></div>
 <div class="card"><div class="top"><span class="num">02</span><span class="badge daily">日常語</span></div><div class="jp">ひとりごつ</div><div class="roma">hitori gotsu</div><div class="zh">這樣自言自語著</div><div class="note"><b>重點：</b>ひとりごつ = 自言自語，日常口語</div></div>
-<div class="card"><div class="top"><span class="num">03</span><span class="badge n4">N4</span></div><div class="jp">焼けたパンにバターヌリヌリ</div><div class="roma">yaketa pan ni bata nuri nuri</div><div class="zh">用黃油在烤好的麵包上 塗啊塗</div><div class="note"><b>重點：</b>焼ける、塗る、ぬりぬり = 擬聲詞</div></div>
+<div class="card"><div class="top"><span class="num">03</span><span class="badge n4">N4</span></div><div class="jp">焼けたパンにバターヌリヌリ</div><div class="roma">yaketa pan ni bataa nuri nuri</div><div class="zh">用黃油在烤好的麵包上 塗啊塗</div><div class="note"><b>重點：</b>焼ける、塗る、ぬりぬり = 擬聲詞</div></div>
 <div class="card"><div class="top"><span class="num">04</span><span class="badge n4">N4</span></div><div class="jp">止んだ雨はなんか湿って</div><div class="roma">yanda ame wa nanka shimette</div><div class="zh">雨雖然停了 空氣卻很潮濕</div><div class="note"><b>重點：</b>止む、湿る、〜て形連接</div></div>
-<div class="card"><div class="top"><span class="num">05</span><span class="badge daily">日常語</span></div><div class="jp">生乾き</div><div class="roma">nama gawa ki</div><div class="zh">還沒有 乾透</div><div class="note"><b>重點：</b>生乾き = 半乾未乾透，超出 JLPT</div></div>
-<div class="card"><div class="top"><span class="num">06</span><span class="badge n4">N4</span></div><div class="jp">変な足跡だと思ったら</div><div class="roma">henna ashi ato dato omottara</div><div class="zh">發現了很可疑的腳印</div><div class="note"><b>重點：</b>変な、足跡、〜と思ったら (N4文法)</div></div>
-<div class="card"><div class="top"><span class="num">07</span><span class="badge n5">N5</span></div><div class="jp">昨日晩に付けた足跡</div><div class="roma">kino ban nitsuketa ashi ato</div><div class="zh">原來是昨晚自己留下的腳印</div><div class="note"><b>重點：</b>昨日、晩、付ける</div></div>
-<div class="card"><div class="top"><span class="num">08</span><span class="badge n3">N3</span></div><div class="jp">やけに土が水を含んで</div><div class="roma">yakeni tsuchiga mizu ofukunde</div><div class="zh">土壤裡還有很多的水份</div><div class="note"><b>重點：</b>やけに = 出奇地 (N3副詞)、含む</div></div>
-<div class="card"><div class="top"><span class="num">09</span><span class="badge daily">日常語</span></div><div class="jp">生乾き</div><div class="roma">nama gawa ki</div><div class="zh">還沒有乾透</div><div class="note"><b>重點：</b>生乾き = 半乾未乾透</div></div>
-<div class="card"><div class="top"><span class="num">10</span><span class="badge n4">N4</span></div><div class="jp">あーあー キンと冷えている</div><div class="roma">aa kinto hie teru</div><div class="zh">啊啊～真的好冷啊</div><div class="note"><b>重點：</b>キンと = 好凍嘅擬態詞、冷える + ている</div></div>
-<div class="card"><div class="top"><span class="num">11</span><span class="badge n4">N4</span></div><div class="jp">缶カンが</div><div class="roma">kankan ga</div><div class="zh">罐裝的飲料</div><div class="note"><b>重點：</b>缶 = 罐</div></div>
-<div class="card"><div class="top"><span class="num">12</span><span class="badge n5">N5</span></div><div class="jp">あーあ なんか冷たくって</div><div class="roma">aa nanka tsume takutte</div><div class="zh">啊啊～感覺有點冷冷的</div><div class="note"><b>重點：</b>冷たい + て形</div></div>
+<div class="card"><div class="top"><span class="num">05</span><span class="badge daily">日常語</span></div><div class="jp">生乾き</div><div class="roma">nama gawaki</div><div class="zh">還沒有乾透</div><div class="note"><b>重點：</b>生乾き = 半乾未乾透，超出 JLPT</div></div>
+<div class="card"><div class="top"><span class="num">06</span><span class="badge n4">N4</span></div><div class="jp">変な足跡だと思ったら</div><div class="roma">hen na ashiato da to omottara</div><div class="zh">發現了很可疑的腳印</div><div class="note"><b>重點：</b>変な、足跡、〜と思ったら (N4文法)</div></div>
+<div class="card"><div class="top"><span class="num">07</span><span class="badge n5">N5</span></div><div class="jp">昨日晩に付けた足跡</div><div class="roma">kinou ban ni tsuketa ashiato</div><div class="zh">原來是昨晚自己留下的腳印</div><div class="note"><b>重點：</b>昨日、晩、付ける</div></div>
+<div class="card"><div class="top"><span class="num">08</span><span class="badge n3">N3</span></div><div class="jp">やけに土が水を含んで</div><div class="roma">yake ni tsuchi ga mizu o fukunde</div><div class="zh">土壤裡還有很多的水份</div><div class="note"><b>重點：</b>やけに = 出奇地 (N3副詞)、含む</div></div>
+<div class="card"><div class="top"><span class="num">09</span><span class="badge daily">日常語</span></div><div class="jp">生乾き</div><div class="roma">nama gawaki</div><div class="zh">還沒有乾透</div><div class="note"><b>重點：</b>生乾き = 半乾未乾透</div></div>
+<div class="card"><div class="top"><span class="num">10</span><span class="badge n4">N4</span></div><div class="jp">あーあー キンと冷えている</div><div class="roma">aa kin to hiete iru</div><div class="zh">啊啊～真的好冷啊</div><div class="note"><b>重點：</b>キンと = 好凍嘅擬態詞、冷える + ている</div></div>
+<div class="card"><div class="top"><span class="num">11</span><span class="badge n4">N4</span></div><div class="jp">缶カンが</div><div class="roma">kan kan ga</div><div class="zh">罐裝的飲料</div><div class="note"><b>重點：</b>缶 = 罐</div></div>
+<div class="card"><div class="top"><span class="num">12</span><span class="badge n5">N5</span></div><div class="jp">あーあ なんか冷たくって</div><div class="roma">aa nanka tsumetakutte</div><div class="zh">啊啊～感覺有點冷冷的</div><div class="note"><b>重點：</b>冷たい + て形</div></div>
 <div class="card"><div class="top"><span class="num">13</span><span class="badge n3">N3</span></div><div class="jp">あーあ 汗と結露が混じって</div><div class="roma">aa ase to ketsuro ga majitte</div><div class="zh">啊啊～汗水和凝結的水</div><div class="note"><b>重點：</b>結露 (N3)、混じる、汗</div></div>
-<div class="card"><div class="top"><span class="num">14</span><span class="badge n4">N4</span></div><div class="jp">あーあ 靴を濡らしてる</div><div class="roma">aa kutsu o nurashi teru</div><div class="zh">啊啊～鞋子被弄濕了</div><div class="note"><b>重點：</b>靴、濡らす + ている (口語てる)</div></div>
-<div class="card"><div class="top"><span class="num">15</span><span class="badge n4">N4</span></div><div class="jp">湿ってる</div><div class="roma">shime teru</div><div class="zh">都弄濕了</div><div class="note"><b>重點：</b>湿る + ている口語形</div></div>
-<div class="card"><div class="top"><span class="num">16</span><span class="badge daily">日常語</span></div><div class="jp">生乾き</div><div class="roma">nama gawa ki</div><div class="zh">還沒有乾透</div><div class="note"><b>重點：</b>生乾き = 半乾未乾透</div></div>
+<div class="card"><div class="top"><span class="num">14</span><span class="badge n4">N4</span></div><div class="jp">あーあ 靴を濡らしてる</div><div class="roma">aa kutsu o nurashiteru</div><div class="zh">啊啊～鞋子被弄濕了</div><div class="note"><b>重點：</b>靴、濡らす + ている (口語てる)</div></div>
+<div class="card"><div class="top"><span class="num">15</span><span class="badge n4">N4</span></div><div class="jp">湿ってる</div><div class="roma">shimetteru</div><div class="zh">都弄濕了</div><div class="note"><b>重點：</b>湿る + ている口語形</div></div>
+<div class="card"><div class="top"><span class="num">16</span><span class="badge daily">日常語</span></div><div class="jp">生乾き</div><div class="roma">nama gawaki</div><div class="zh">還沒有乾透</div><div class="note"><b>重點：</b>生乾き = 半乾未乾透</div></div>
+</section>
 
-<div class="foot">ちいかわ ひとりごつ • N4 主力 + 少少 N3</div>
-</div></body></html>
+<section id="pajama" class="hidden">
+<h2>🌙 パジャマパーティーズのうた 睡衣派對之歌</h2>
+<div class="legend">記住一句：<b>成首歌主要係「ウワワ」擬聲</b>，唔使逐字翻譯。真正要學嘅文法係 <b>〜みたいな = 好似～咁嘅</b>。</div>
+<div class="card"><div class="top"><span class="num">01</span><span class="badge sound">擬聲</span></div><div class="jp">ウ ウ・ワ・ワ・ウワッ！</div><div class="roma">u u wa wa uwa!</div><div class="zh">嗚 嗚哇哇嗚哇！</div><div class="note"><b>重點：</b>主 Hook，扮興奮到講唔出聲，冇意思</div></div>
+<div class="card"><div class="top"><span class="num">02</span><span class="badge sound">擬聲</span></div><div class="jp">ウワワ タ〜クタ〜ク チャオ</div><div class="roma">uwawa ta~ku ta~ku chao</div><div class="zh">嗚哇哇 塔～庫塔～庫 恰奧</div><div class="note"><b>重點：</b>擬聲重複，跟節奏唱就得</div></div>
+<div class="card"><div class="top"><span class="num">03</span><span class="badge n4">N4</span></div><div class="jp">魔法みたいな</div><div class="roma">mahou mitai na</div><div class="zh">好似魔法咁嘅</div><div class="note"><b>重點：</b>魔法（まほう）+ みたいな = 好似～咁嘅</div></div>
+<div class="card"><div class="top"><span class="num">04</span><span class="badge n4">N4</span></div><div class="jp">夢みたいな</div><div class="roma">yume mitai na</div><div class="zh">好似夢咁嘅</div><div class="note"><b>重點：</b>夢（ゆめ）+ みたいな；後面省略咗名詞，例如 時間</div></div>
+<div class="card"><div class="top"><span class="num">05</span><span class="badge daily">日常語</span></div><div class="jp">パジャマ</div><div class="roma">pajama</div><div class="zh">睡衣</div><div class="note"><b>重點：</b>外來語 pajama；パジャマパーティーズ = 睡衣派對組合</div></div>
+<div class="card"><div class="jp" style="font-size:21px">文法拆解：〜みたいな</div><div class="zh">名詞 + みたいな + 名詞</div><div class="note"><b>英文記法：</b>みたいな = like / as if<br>魔法みたいな時間 = a magical-like time<br>夢みたいな時間 = a dream-like time<br><b>對比：</b>〜みたいだ（句尾）／〜みたいに（+動詞）／〜みたいな（+名詞）</div></div>
+</section>
+<div class="foot">ちいかわ • ひとりごつ + パジャマパーティーズのうた</div>
+</div>
+<script>
+function showSong(id,btn){document.getElementById('hitori').classList.toggle('hidden',id!=='hitori');document.getElementById('pajama').classList.toggle('hidden',id!=='pajama');document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function filterCards(){var q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('.card').forEach(function(c){c.style.display=(!q||c.innerText.toLowerCase().includes(q))?'':'none'})}
+</script>
+</body></html>
