@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓文 + 日文 副詞對照</title>
+<style>
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#fff8ec;color:#5b4a2f;margin:0;padding:16px;line-height:1.6}
+h1{font-size:26px;margin:4px 0}.sub{color:#8a7355}
+input{width:100%;box-sizing:border-box;padding:12px;border:2px solid #f0d9a8;border-radius:12px;font-size:17px;background:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{border:0;background:#ffe9bd;padding:8px 14px;border-radius:999px;font-size:15px;color:#5b4a2f}
+button.on{background:#ffb84d;color:#fff}
+.card{background:#fff;border:2px solid #f6e3bb;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(200,160,80,.12)}
+.tag{display:inline-block;background:#e8f6ff;color:#2f6b8a;padding:2px 10px;border-radius:999px;font-size:13px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;word-break:break-word}
+th,td{padding:8px;vertical-align:top;border-bottom:1px solid #f3e5c8;text-align:left}
+th{background:#fff3d6}.big{font-size:20px;font-weight:700}.rom{color:#9a7b4f;font-size:14px}
+.ex{font-size:15px;background:#fffaf0;border-radius:10px;padding:8px;margin-top:6px}
+.remember{background:#eef9ee;border-radius:10px;padding:8px;margin-top:8px}
+</style></head><body>
+<h1>🇰🇷 韓文 + 🇯🇵 日文 副詞</h1>
+<div class="sub">記住一句：副詞 = 點樣 / 幾時 / 幾多，貼喺動詞前面</div>
+<p><input id="q" placeholder="搜尋：very / 非常 / 아주 / とても / always..."></p>
+<div class="filters" id="f"></div><div id="list"></div>
+<script>
+const data=[
+["程度","very 非常","아주 / 매우","aju / maeu","とても / 非常に","totemo / hijou ni","아주=とても 日常，매우=非常に 書面","아주 좋아요.","とてもいいです。","非常好"],
+["程度","really 真係","정말 / 진짜","jeongmal / jinjja","本当に / ほんとに","hontou ni","진짜 口語 = ほんとに","정말 맛있어요.","本当に美味しいです。","真係好食"],
+["程度","a little 少少","조금 / 약간","jogeum / yakgan","少し / ちょっと","sukoshi / chotto","조금=少し，좀=ちょっと 口語","조금 피곤해요.","少し疲れました。","有少少攰"],
+["程度","too much 太過","너무","neomu","〜すぎる / あまりに","sugiru / amari ni","韓文 너무 放前面，日文 すぎる 貼後面","너무 비싸요.","高すぎます。","太貴"],
+["程度","quite / fairly 幾","꽤","kkwae","かなり","kanari","꽤 = かなり","꽤 커요.","かなり大きいです。","幾大"],
+["程度","almost 差唔多","거의","geoui","ほとんど / もう少しで","hotondo","거의 = ほとんど","거의 다 했어요.","ほとんど終わりました。","差唔多做完"],
+["程度","completely 完全","완전히 / 전혀","wanjeonhi / jeonhyeo","完全に / 全然","kanzen ni / zenzen","전혀/全然 + 否定 = 完全唔","전혀 몰라요.","全然分かりません。","完全唔知"],
+["頻率","always 經常/總是","항상 / 늘","hangsang / neul","いつも","itsumo","항상 = いつも","항상 바빠요.","いつも忙しいです。","成日都忙"],
+["頻率","often 經常","자주","jaju","よく","yoku","자주 = よく (頻率)","자주 가요.","よく行きます。","經常去"],
+["頻率","sometimes 有時","가끔 / 때때로","gakkeum","時々 / たまに","tokidoki / tama ni","가끔=時々，たまに 更少","가끔 만나요.","時々会います。","有時見面"],
+["頻率","usually 通常","보통 / 주로","botong / juro","普段 / 大抵","fudan / taitei","보통 = 普段","보통 집에 있어요.","普段、家にいます。","通常喺屋企"],
+["頻率","rarely 好少","드물게 / 거의 안","deumulge","めったに〜ない","metta ni nai","めったに + 否定","거의 안 마셔요.","めったに飲みません。","好少飲"],
+["頻率","never 從來唔","절대로 / 한 번도 안","jeoldaero","決して〜ない / 一度も〜ない","kesshite nai","절대로 = 決して","절대로 안 가요.","決して行きません。","絕對唔去"],
+["頻率","again 再一次","다시 / 또","dasi / tto","また / 再び","mata / futatabi","또=また，다시=もう一度","다시 말해 주세요.","もう一度言ってください。","再講一次"],
+["時間","now 而家","지금","jigeum","今","ima","지금 = 今","지금 가요.","今、行きます。","而家去"],
+["時間","soon 好快/就快","곧 / 금방","got / geumbang","もうすぐ / すぐに","mousugu / sugu ni","곧=もうすぐ，금방=すぐに","곧 도착해요.","もうすぐ着きます。","就快到"],
+["時間","already 已經","이미 / 벌써","imi / beolsseo","もう / すでに","mou / sude ni","벌써 有驚訝：咁快已經？","벌써 먹었어요.","もう食べました。","已經食咗"],
+["時間","still 仲係","아직 / 여전히","ajik / yeojeonhi","まだ / 相変わらず","mada / aikawarazu","아직=まだ 未完","아직 안 왔어요.","まだ来ていません。","仲未嚟"],
+["時間","recently 最近","최근에 / 요즘","choegeune / yojeum","最近","saikin","요즘 = 最近呢排","요즘 바빠요.","最近、忙しいです。","最近忙"],
+["時間","later 之後/遲啲","나중에","najunge","後で / あとで","ato de","나중에 = 後で","나중에 봐요.","後で会いましょう。","遲啲見"],
+["時間","immediately 即刻","바로 / 즉시","baro / jeuksi","すぐに / ただちに","sugu ni","바로 = すぐに","바로 갈게요.","すぐに行きます。","即刻去"],
+["時間","suddenly 突然","갑자기","gapjagi","急に / 突然","kyuu ni / totsuzen","갑자기 = 急に","갑자기 비가 와요.","急に雨が降りました。","突然落雨"],
+["方式","slowly 慢慢地","천천히","cheoncheonhi","ゆっくり","yukkuri","천천히 = ゆっくり","천천히 말해 주세요.","ゆっくり話してください。","慢慢講"],
+["方式","quickly 快啲","빨리","ppalli","早く / 速く","hayaku","빨리 = 早く","빨리 와요.","早く来てください。","快啲嚟"],
+["方式","well 好好地","잘","jal","よく / 上手に","yoku / jouzu ni","잘 = よく 做得好","잘 했어요.","よくできました。","做得好"],
+["方式","together 一齊","함께 / 같이","hamkke / gachi","一緒に","issho ni","같이 = 一緒に","같이 가요.","一緒に行きましょう。","一齊去"],
+["方式","alone 自己一個","혼자","honja","一人で","hitori de","혼자 = 一人で","혼자 먹어요.","一人で食べます。","自己食"],
+["方式","carefully 小心地","조심해서 / carefully","josimhaeseo","注意して / 丁寧に","chuui shite / teinei ni","조심 = 注意","조심해서 가요.","注意して行ってください。","小心去"],
+["方式","hard 努力地","열심히","yeolsimhi","一生懸命に","isshoukenmei ni","열심히 = 一生懸命","열심히 공부해요.","一生懸命勉強します。","努力讀書"],
+["肯定否定","probably 大概","아마","ama","たぶん","tabun","아마 = たぶん","아마 올 거예요.","たぶん来ます。","大概會嚟"],
+["肯定否定","certainly 一定","꼭 / 반드시","kkok / bandeusi","必ず / ぜひ","kanarazu / zehi","꼭=必ず，ぜひ=務必邀請","꼭 오세요.","必ず来てください。","一定要嚟"],
+["肯定否定","maybe 可能","어쩌면 / 혹시","eojjeomyeon / hoksi","もしかしたら","moshikashitara","혹시 = 萬一/唔知會唔會","혹시 알아요?","もしかして、知っていますか。","唔知你知唔知？"],
+["肯定否定","of course 當然","물론","mullon","もちろん","mochiron","물론 = もちろん","물론이죠.","もちろんです。","當然啦"],
+["肯定否定","not at all 一啲都唔","전혀 안","jeonhyeo an","全然〜ない","zenzen nai","전혀/全然 拍否定","전혀 안 피곤해요.","全然疲れていません。","一啲都唔攰"],
+["肯定否定","especially 特別","특히","teukhi","特に","toku ni","특히 = 特に","특히 좋아해요.","特に好きです。","特別鍾意"],
+["肯定否定","actually 其實","사실은","sasireun","実は","jitsu wa","사실은 = 実は","사실은 몰라요.","実は、分かりません。","其實唔知"],
+];
+let cat="全部";const cats=["全部",...new Set(data.map(x=>x[0]))];const f=document.getElementById('f');
+cats.forEach(c=>{let b=document.createElement('button');b.textContent=c;if(c==cat)b.className='on';b.onclick=()=>{cat=c;[...f.children].forEach(x=>x.className='');b.className='on';render()};f.appendChild(b)});
+function render(){let q=document.getElementById('q').value.toLowerCase();
+document.getElementById('list').innerHTML=data.filter(x=>(cat=="全部"||x[0]==cat)&&x.join(' ').toLowerCase().includes(q)).map(x=>`
+<div class="card"><span class="tag">${x[0]}</span> <b>${x[1]}</b>
+<table><tr><th>🇰🇷 韓文</th><th>🇯🇵 日文</th></tr>
+<tr><td><div class="big">${x[2]}</div><div class="rom">${x[3]}</div><div class="ex">${x[7]}</div></td>
+<td><div class="big">${x[4]}</div><div class="rom">${x[5]}</div><div class="ex">${x[8]}</div></td></tr></table>
+<div class="remember">💡 ${x[6]}<br>中文：${x[9]}</div></div>`).join('')||'<p>搵唔到，試下 very / 아주 / とても</p>'}
+document.getElementById('q').oninput=render;render();
+</script></body></html>

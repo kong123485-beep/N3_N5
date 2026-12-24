@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓文 + 日文 連接詞對照</title>
+<style>
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#fff8ec;color:#5b4a2f;margin:0;padding:16px;line-height:1.6}
+h1{font-size:26px;margin:4px 0} .sub{color:#8a7355}
+input{width:100%;box-sizing:border-box;padding:12px;border:2px solid #f0d9a8;border-radius:12px;font-size:17px;background:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{border:0;background:#ffe9bd;padding:8px 14px;border-radius:999px;font-size:15px;color:#5b4a2f}
+button.on{background:#ffb84d;color:#fff}
+.card{background:#fff;border:2px solid #f6e3bb;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(200,160,80,.12)}
+.tag{display:inline-block;background:#e8f6ff;color:#2f6b8a;padding:2px 10px;border-radius:999px;font-size:13px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;word-break:break-word}
+th,td{padding:8px;vertical-align:top;border-bottom:1px solid #f3e5c8;text-align:left}
+th{background:#fff3d6}
+.big{font-size:19px;font-weight:700}
+.rom{color:#9a7b4f;font-size:14px}
+.ex{font-size:15px;background:#fffaf0;border-radius:10px;padding:8px;margin-top:6px}
+.remember{background:#eef9ee;border-radius:10px;padding:8px;margin-top:8px}
+</style></head><body>
+<h1>🇰🇷 韓文 + 🇯🇵 日文 連接詞</h1>
+<div class="sub">記住一句：連接詞 = 路牌，話俾人知前後句係咩關係</div>
+<p><input id="q" placeholder="搜尋：after / 之後 / 그리고 / それから / moreover..."></p>
+<div class="filters" id="f"></div>
+<div id="list"></div>
+<script>
+const data=[
+["順序","after 之後","-은/ㄴ 후에","eun/n hue","〜た後で","ta ato de","食べてから / 〜た後で","밥을 먹은 후에 공부해요.","ご飯を食べた後で、勉強します。","食完飯之後讀書"],
+["順序","before 之前","-기 전에","gi jeone","〜前に","mae ni","寝る前に","자기 전에 양치해요.","寝る前に、歯を磨きます。","瞓覺之前刷牙"],
+["順序","then / and then 然後","그리고 / 그 다음에","geurigo / geu daeume","それから / そして","sorekara / soshite","それから","밥을 먹었어요. 그리고 잤어요.","ご飯を食べました。それから、寝ました。","食完，然後瞓"],
+["順序","first 首先","먼저 / 첫째","meonjeo / cheotjjae","まず / 第一に","mazu / daiichi ni","まず","먼저 손을 씻어요.","まず、手を洗います。","首先洗手"],
+["順序","finally 最後","마지막으로 / 드디어","majimageuro / deudieo","最後に / ついに","saigo ni / tsui ni","最後に","마지막으로 인사해요.","最後に、挨拶します。","最後打招呼"],
+["並列","moreover / furthermore 而且","게다가 / 뿐만 아니라","gedaga / ppunman anira","その上 / しかも","sono ue / shikamo","しかも = 而且仲要","맛있어요. 게다가 싸요.","美味しいです。しかも、安いです。","好食，而且平"],
+["並列","besides 另外 / 除此之外","그 밖에 / 외에도","geu bakke / oedo","そのほかに / ほかに","sono hoka ni","ほかに","그 밖에 질문 있어요?","ほかに、質問はありますか。","另外有冇問題？"],
+["並列","also / too 都","-도 / 또한","do / ttohan","〜も / また","mo / mata","また = 又 / 另外","저도 가요. 또한 동생도 가요.","私も行きます。また、弟も行きます。","我都去，弟弟都去"],
+["並列","in addition 加上","추가로 / 더해서","chugaro","加えて","kuwaete","加えて","추가로 설명할게요.","加えて、説明します。","再加說明"],
+["轉折","but 但是","하지만 / 그렇지만","hajiman","しかし / でも / けれども","shikashi / demo","でも 口語，しかし 書面","비싸요. 하지만 좋아요.","高いです。でも、いいです。","貴，但係好"],
+["轉折","however 然而","그러나","geureona","しかしながら","shikashinagara","書面 however","그러나 문제는 남아요.","しかしながら、問題は残ります。","然而問題仲喺度"],
+["轉折","although 雖然","-지만 / -아/어도","jiman / a/eodo","〜けれども / 〜ても","keredomo / temo","〜ても = 就算都","비싸지만 사요.","高いけれども、買います。","雖然貴都買"],
+["轉折","instead 反而 / 代替","대신에","daesine","代わりに","kawari ni","代わりに","커피 대신에 차를 마셔요.","コーヒーの代わりに、お茶を飲みます。","唔飲咖啡，改飲茶"],
+["因果","because 因為","왜냐하면 / -기 때문에","waenyahamyeon / gi ttaemune","なぜなら / 〜ので / 〜から","nazenara / node / kara","から 主觀，ので 客觀禮貌","왜냐하면 바빠요.","なぜなら、忙しいからです。","因為忙"],
+["因果","so / therefore 所以","그래서 / 따라서","geuraeseo / ttaraseo","だから / したがって","dakara / shitagatte","だから 口語，したがって 書面","바빠요. 그래서 못 가요.","忙しいです。だから、行けません。","忙，所以去唔到"],
+["因果","thanks to 多得","덕분에","deokbune","おかげで","okage de","おかげで 好事，せいで 壞事","덕분에 합격했어요.","おかげで、合格しました。","多得你，合格咗"],
+["因果","due to 由於壞事","때문에","ttaemune","せいで","sei de","せいで = 怪佢","비 때문에 늦었어요.","雨のせいで、遅れました。","因為落雨遲到"],
+["條件","if 如果","만약 -면","manyak myeon","もし〜たら / 〜ば / 〜なら","moshi tara / ba / nara","たら when，ば only if，なら if 話題","만약 비가 오면 안 가요.","もし雨が降ったら、行きません。","如果落雨就唔去"],
+["條件","even if 就算","-아/어도","a/eodo","〜ても","temo","〜ても","비싸도 사요.","高くても、買います。","就算貴都買"],
+["條件","unless 除非","-지 않으면","ji aneumyeon","〜なければ","nakereba","〜なければ","공부하지 않으면 떨어져요.","勉強しなければ、落ちます。","唔讀就會肥佬"],
+["舉例","for example 例如","예를 들어","yereul deureo","例えば","tatoeba","例えば","예를 들어 사과, 바나나","例えば、りんご、バナナ","例如蘋果、香蕉"],
+["總結","in short / in conclusion 總之","즉 / 결론적으로","jeuk / gyeollonjeogeuro","つまり / 結論として","tsumari / ketsuron to shite","つまり = 即係話","즉, 중요해요.","つまり、大切です。","即係好重要"],
+["對比","on the other hand 相反","반면에","banmyeone","一方で","ippou de","一方で","반면에 동생은 조용해요.","一方で、弟は静かです。","相反，弟弟好靜"],
+["對比","whereas 而...則","-는 반면에","neun banmyeone","〜のに対して","ni taishite","に対して","형은 큰 반면에 동생은 작아요.","兄は大きいのに対して、弟は小さいです。","哥哥大，弟弟細"],
+];
+let cat="全部";
+const cats=["全部",...new Set(data.map(x=>x[0]))];
+const f=document.getElementById('f');
+cats.forEach(c=>{let b=document.createElement('button');b.textContent=c;if(c==cat)b.className='on';b.onclick=()=>{cat=c;[...f.children].forEach(x=>x.className='');b.className='on';render()};f.appendChild(b)});
+function render(){
+ let q=document.getElementById('q').value.toLowerCase();
+ document.getElementById('list').innerHTML=data.filter(x=>(cat=="全部"||x[0]==cat)&&x.join(' ').toLowerCase().includes(q)).map(x=>`
+ <div class="card"><span class="tag">${x[0]}</span> <b>${x[1]}</b>
+ <table><tr><th>🇰🇷 韓文</th><th>🇯🇵 日文</th></tr>
+ <tr><td><div class="big">${x[2]}</div><div class="rom">${x[3]}</div><div class="ex">${x[7]}</div></td>
+ <td><div class="big">${x[4]}</div><div class="rom">${x[5]}</div><div class="ex">${x[8]}</div></td></tr></table>
+ <div class="remember">💡 ${x[6]}<br>中文：${x[9]}</div></div>`).join('')||'<p>搵唔到，試下打 after / 그리고 / それから</p>';
+}
+document.getElementById('q').oninput=render;render();
+</script></body></html>
